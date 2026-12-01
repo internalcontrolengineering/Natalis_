@@ -3,113 +3,656 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Natalis — Cumpleaños</title>
-  <script src="https://cdn.tailwindcss.com">
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Natalis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
     /* =========================================================
-           GLASMORFISMO HIPERREALISTA
-           ========================================================= */
+       DESIGN TOKENS — ESTILO EJECUTIVO APPLE (HIG)
+       ========================================================= */
     :root {
-      --overlay-z: 80;
-      --fullscreen-z: 90;
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-secondary: #F2F2F7;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --text: #1D1D1F;
+      --text-sec: #6E6E73;
+      --text-tertiary: #86868B;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071E3;
+      --accent-hover: #0077ED;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --green: #248A3D;
+      --green-soft: rgba(52, 199, 89, 0.15);
+      --orange: #C93400;
+      --orange-soft: rgba(255, 149, 0, 0.14);
+      --danger: #D70015;
+      --danger-soft: rgba(255, 59, 48, 0.11);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.06);
+      --radius: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* Fondo con degradado y patrones de luz */
+    html.dark {
+      --bg: #000000;
+      --surface: #1C1C1E;
+      --surface-secondary: #2C2C2E;
+      --surface-glass: rgba(28, 28, 30, 0.82);
+      --text: #F5F5F7;
+      --text-sec: #A1A1A6;
+      --text-tertiary: #8E8E93;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #0A84FF;
+      --accent-hover: #409CFF;
+      --accent-soft: rgba(10, 132, 255, 0.16);
+      --green: #30D158;
+      --green-soft: rgba(48, 209, 88, 0.18);
+      --orange: #FF9F0A;
+      --orange-soft: rgba(255, 159, 10, 0.18);
+      --danger: #FF453A;
+      --danger-soft: rgba(255, 69, 58, 0.16);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.50);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
     body {
-      background: #0a0e1a;
-      background-image:
-        radial-gradient(circle at 10% 30%, rgba(59, 130, 246, 0.20) 0%, transparent 50%),
-        radial-gradient(circle at 90% 70%, rgba(139, 92, 246, 0.20) 0%, transparent 50%),
-        linear-gradient(135deg, #0a0e1a 0%, #1a1a2e 100%);
-      min-height: 100vh;
-      color: #fff;
-      font-family: system-ui, -apple-system, sans-serif;
       margin: 0;
       padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
     }
 
-    /* Capa de luz difusa (efecto de ambiente) */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
-        radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
-      pointer-events: none;
-      z-index: 0;
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
     }
 
-    /* Contenedor principal sobre el fondo */
-    .max-w-6xl {
-      position: relative;
-      z-index: 1;
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* ===== TARJETAS ===== */
-    #cardsContainer {
-      display: grid;
-      gap: 1.2rem;
+    @keyframes itemOut {
+      to {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+      }
+    }
+
+    /* =========================================================
+       CABECERA STICKY ESTILO MACOS / IOS
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.45s ease, border-color 0.35s ease;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Logo nítido sin filtros CSS ni animaciones */
+    #logoControlInterno {
+      height: 44px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .brand-subtitle {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-sec);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Control Segmentado Estilo Apple para Tema */
+    .segmented-theme {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn:active {
+      transform: scale(0.96);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    @media (max-width: 540px) {
+      .topbar-inner {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      #logoControlInterno {
+        height: 36px;
+        max-width: 120px;
+      }
+      .brand-group {
+        gap: 10px;
+      }
+      .seg-btn span.seg-label {
+        display: none;
+      }
+      .seg-btn {
+        padding: 6px 9px;
+        font-size: 0.85rem;
+      }
+      .brand-subtitle {
+        font-size: 0.68rem;
+      }
+    }
+
+    /* =========================================================
+       CONTENEDOR PRINCIPAL Y FORMULARIO EJECUTIVO
+       ========================================================= */
+    .main-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px calc(130px + var(--safe-bottom)) 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      animation: screenIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @media (max-width: 640px) {
+      .main-wrapper {
+        padding: 18px 14px calc(140px + var(--safe-bottom)) 14px;
+        gap: 22px;
+      }
+    }
+
+    .form-section {
       width: 100%;
-      max-width: 1600px;
-      margin: auto;
+      max-width: 540px;
+      margin: 0 auto;
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .form-section.is-hidden {
+      display: none;
+    }
+
+    .form-section.is-showing {
+      animation: screenIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .apple-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.4s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .panel-desc {
+      font-size: 0.78rem;
+      color: var(--text-sec);
+      margin: 2px 0 0 0;
+      line-height: 1.35;
+    }
+
+    .btn-collapse-form {
+      border: 1px solid var(--border);
+      background: var(--surface-secondary);
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-collapse-form:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-sec);
+      margin-bottom: 6px;
+    }
+
+    .apple-input {
+      width: 100%;
+      background: var(--surface-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    .apple-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .apple-input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--accent-soft);
+    }
+
+    .apple-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 14px;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    .btn-hig {
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-hig:active {
+      transform: scale(0.97);
+    }
+
+    .btn-hig.primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-hig.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-hig.secondary {
+      background: var(--surface-secondary);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-hig.secondary:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-hig.danger-subtle {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-hig.danger-subtle:hover {
+      opacity: 0.88;
+    }
+
+    /* =========================================================
+       ORGANIZACIÓN CRONOLÓGICA POR MESES Y TARJETAS APPLE
+       ========================================================= */
+    #cardsContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      width: 100%;
+    }
+
+    .month-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: floatIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 8px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .month-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .month-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sec);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .month-grid {
+      display: grid;
+      gap: 16px;
+      width: 100%;
       grid-template-columns: repeat(1, minmax(0, 1fr));
-      padding: 0 10px 120px 10px;
     }
 
     @media (min-width: 640px) {
-      #cardsContainer {
+      .month-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (min-width: 1200px) {
-      #cardsContainer {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+    @media (min-width: 960px) {
+      .month-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1240px) {
+      .month-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
     .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px 18px;
-      width: 100%;
-      min-height: 140px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px) saturate(180%);
-      -webkit-backdrop-filter: blur(12px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      justify-content: space-between;
+      gap: 14px;
       position: relative;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 40%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-      border-radius: 20px 20px 0 0;
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.24s ease, border-color 0.24s ease, background-color 0.4s ease;
+      animation: floatIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      cursor: default;
     }
 
     .card:hover {
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card.removing {
+      animation: itemOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg, var(--accent-soft));
+      color: var(--pill-fg, var(--accent));
+      letter-spacing: -0.005em;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--surface-secondary);
+      color: var(--text-sec);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .card .motivo {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .card .date-text {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-sec);
+    }
+
+    .counter-box {
+      background: var(--surface-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .counter-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-sec);
+      white-space: nowrap;
+    }
+
+    .counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* =========================================================
+       VISTA MAXIMIZADA (SPOTLIGHT MODAL)
+       ========================================================= */
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .card.fullscreen-modal {
@@ -117,399 +660,400 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) !important;
-      width: 90%;
-      max-width: 800px;
-      min-height: 300px;
-      z-index: var(--fullscreen-z);
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(20px) saturate(200%);
-      -webkit-backdrop-filter: blur(20px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      width: calc(100% - 32px);
+      max-width: 560px;
+      z-index: 190;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+      gap: 20px;
+      animation: spotlightIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    .card.fullscreen-modal::before {
-      height: 50%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+    @keyframes spotlightIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
     }
 
     .card.fullscreen-modal .motivo {
-      font-size: 2.4rem;
-      margin-bottom: 12px;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      line-height: 1.2;
+    }
+
+    .card.fullscreen-modal .date-text {
+      font-size: 1rem;
+    }
+
+    .card.fullscreen-modal .counter-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
     }
 
     .card.fullscreen-modal .counter {
-      font-size: 4rem;
-      padding: 18px 26px;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      color: #fff;
+      font-size: clamp(1.35rem, 5vw, 2.2rem);
+      color: var(--accent);
+      text-align: left;
+    }
+
+    .empty-state {
+      max-width: 460px;
+      width: 100%;
+      margin: 12px auto;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 40px 24px;
       text-align: center;
+      animation: floatIn 0.45s ease;
     }
 
-    .card .motivo {
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
-      margin-bottom: 4px;
-      word-break: break-word;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    }
-
-    .card .counter {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: inline-block;
-      margin-top: 4px;
-      text-align: center;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-    }
-
-    .card .text-sm {
-      color: rgba(255, 255, 255, 0.7);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    }
-
-    /* ===== ICONOS (maximizar) ===== */
-    .icon-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      display: inline-flex;
+    /* =========================================================
+       MODALES (EDICIÓN Y CONFIRMACIÓN)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-      color: rgba(255, 255, 255, 0.8);
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
-      transform: scale(1.1);
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .icon-btn svg {
-      stroke: currentColor;
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    /* ===== FORMULARIO ===== */
-    .bg-slate-800 {
-      background: rgba(255, 255, 255, 0.05) !important;
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
     }
 
-    .bg-slate-700 {
-      background: rgba(255, 255, 255, 0.08) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #fff !important;
-    }
-
-    .bg-slate-700:focus {
-      outline: none;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .bg-emerald-500 {
-      background: rgba(16, 185, 129, 0.50) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: background 0.2s;
-    }
-
-    .bg-emerald-500:hover {
-      background: rgba(16, 185, 129, 0.70) !important;
-    }
-
-    .bg-red-600 {
-      background: rgba(239, 68, 68, 0.50) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: background 0.2s;
-    }
-
-    .bg-red-600:hover {
-      background: rgba(239, 68, 68, 0.70) !important;
-    }
-
-    /* ===== BOTONES FIJOS - MEJORADO PARA MÓVIL ===== */
+    /* =========================================================
+       DOCK FLOTANTE DE ACCIONES RÁPIDAS
+       ========================================================= */
     #fixedButtonsContainer {
       position: fixed;
       right: 16px;
-      bottom: 90px;
+      bottom: calc(74px + var(--safe-bottom));
+      z-index: 150;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      z-index: 150;
-      max-width: 200px;
-      width: auto;
-    }
-
-    /* En pantallas pequeñas, los botones ocupan todo el ancho disponible */
-    @media (max-width: 640px) {
-      #fixedButtonsContainer {
-        right: 10px;
-        bottom: 80px;
-        max-width: 180px;
-        width: auto;
-      }
-      
-      .fixed-btn {
-        width: 100%;
-        font-size: 0.7rem;
-        padding: 6px 12px;
-        text-align: center;
-        white-space: nowrap;
-      }
+      align-items: stretch;
+      gap: 6px;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .fixed-btn {
-      background: rgba(255, 255, 255, 0.08) !important;
-      backdrop-filter: blur(12px) saturate(180%);
-      -webkit-backdrop-filter: blur(12px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
       font-weight: 600;
-      font-size: 0.8rem;
+      padding: 8px 13px;
+      border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
       white-space: nowrap;
-      min-width: 120px;
-      text-align: center;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
     }
 
     .fixed-btn:hover {
-      background: rgba(255, 255, 255, 0.18) !important;
-      transform: scale(1.05);
+      background: var(--surface-secondary);
     }
 
-    .fixed-btn.bg-green-500 {
-      background: rgba(34, 197, 94, 0.45) !important;
+    .fixed-btn:active {
+      transform: scale(0.97);
     }
 
-    .fixed-btn.bg-green-500:hover {
-      background: rgba(34, 197, 94, 0.65) !important;
+    .fixed-btn.whatsapp-btn {
+      color: var(--green);
     }
 
-    .fixed-btn.bg-blue-500 {
-      background: rgba(59, 130, 246, 0.45) !important;
+    .fixed-btn.toggle-dock-btn {
+      background: var(--accent);
+      color: #FFFFFF;
+      justify-content: center;
     }
 
-    .fixed-btn.bg-blue-500:hover {
-      background: rgba(59, 130, 246, 0.65) !important;
+    .fixed-btn.toggle-dock-btn:hover {
+      background: var(--accent-hover);
     }
 
     .fixed-btn.hidden-btn {
       display: none !important;
     }
 
-    /* ===== MODAL DE EDICIÓN ===== */
-    #editModal .bg-slate-900 {
-      background: rgba(0, 0, 0, 0.5) !important;
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    #editModal .bg-slate-800 {
-      background: rgba(255, 255, 255, 0.08) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #fff;
-    }
-
-    #editModal .bg-gray-600 {
-      background: rgba(255, 255, 255, 0.10) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    #editModal .bg-emerald-500 {
-      background: rgba(16, 185, 129, 0.50) !important;
-    }
-
-    #editModal .bg-red-600 {
-      background: rgba(239, 68, 68, 0.50) !important;
-    }
-
-    /* ===== OVERLAY ===== */
-    .fullscreen-overlay {
-      background: rgba(0, 0, 0, 0.5) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    /* ===== LOGOS ===== */
-    #logoControlInterno,
-    #logo {
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
-      transition: transform 0.2s;
-    }
-
-    #logoControlInterno:hover,
-    #logo:hover {
-      transform: scale(1.05);
-    }
-
-    /* ===== FOOTER ===== */
+    /* =========================================================
+       FOOTER INSTITUCIONAL (PÍLDORA TRANSLÚCIDA APPLE)
+       ========================================================= */
     #footer {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(14px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(12px) saturate(180%);
-      -webkit-backdrop-filter: blur(12px) saturate(180%);
-      padding: 6px 16px;
-      border-radius: 40px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      z-index: 200;
+      z-index: 140;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.5);
+      gap: 10px;
+      max-width: calc(100vw - 24px);
     }
 
     #footer img {
       height: 22px;
       width: auto;
       object-fit: contain;
-      opacity: 0.5;
+      display: block;
     }
 
     #footer .separator {
       width: 1px;
-      height: 24px;
-      background-color: rgba(255, 255, 255, 0.1);
+      height: 20px;
+      background: var(--border-strong);
+      flex-shrink: 0;
     }
 
     #footer .group {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
-      text-align: center;
+      line-height: 1.15;
+      text-align: left;
     }
 
     #footer .group .title {
-      font-size: 0.55rem;
-      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
     }
 
     #footer .group .sub {
-      font-size: 0.4rem;
-      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.56rem;
       font-weight: 500;
+      color: var(--text-sec);
+      white-space: nowrap;
     }
 
-    /* ===== TÍTULO ===== */
-    h1.text-3xl {
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    /* =========================================================
+       TOAST NOTIFICACIÓN ESTILO THELIST / APPLE
+       ========================================================= */
+    #toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
     }
 
-    /* ===== INPUTS DE TEXTO ===== */
-    textarea,
-    input[type="date"] {
-      color: #fff !important;
-    }
-
-    textarea::placeholder,
-    input::placeholder {
-      color: rgba(255, 255, 255, 0.4);
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 
-<body class="min-h-screen py-8 px-4">
-
-  <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
-    <!-- Logo Control Interno -->
-    <div style="margin-bottom: 5px;">
-      <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-BC.png"
-      alt="Logo Control Interno"
-      id="logoControlInterno"
-      style="max-width: 100px; height: auto; filter: none !important; transition: all 0.3s ease;">
-    </div>
-
-    <h1 class="text-3xl font-bold text-white">🎂 Natalis</h1>
-
-    <div id="logoContainer">
-      <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/Logo%20CSW.png" alt="Logo CSW" id="logo" class="w-28 mt-2">
-    </div>
-
-    <!-- Formulario con estilo vidrio -->
-    <div class="w-full max-w-md bg-slate-800 rounded-2xl p-4 flex flex-col gap-3">
-      <div class="flex gap-2">
-        <input id="fecha" type="date" class="flex-1 rounded px-3 py-2 bg-slate-700 text-white">
+<body>
+  <!-- Cabecera Superior Fija Estilo Apple -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <img
+          src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-G.png"
+          alt="Logo Control Interno"
+          id="logoControlInterno"
+          onerror="this.style.display='none'"
+        />
+        <div class="brand-divider"></div>
+        <div class="brand-titles">
+          <h1 class="brand-title">🎂 Natalis</h1>
+          <span class="brand-subtitle" id="yearSubtitle">Calendario · Año en curso</span>
+        </div>
       </div>
-      <textarea id="motivo" rows="2" placeholder="Nombre del cumpleañero..." class="w-full rounded px-3 py-2 bg-slate-700 text-white"></textarea>
-      <div class="flex gap-2">
-        <button id="agregar" class="flex-1 bg-emerald-500 hover:bg-emerald-600 rounded py-2 font-semibold">Agregar</button>
-        <button id="borrarTodo" class="bg-red-600 hover:bg-red-700 rounded px-3 py-2">Borrar todo</button>
+
+      <!-- Selector Segmentado: Automático / Claro / Oscuro -->
+      <div class="segmented-theme" role="group" aria-label="Modo de apariencia">
+        <button type="button" class="seg-btn active" data-theme-mode="auto" title="Automático según hora del día">
+          <span>🌓</span><span class="seg-label">Auto</span>
+        </button>
+        <button type="button" class="seg-btn" data-theme-mode="light" title="Modo claro">
+          <span>☀️</span><span class="seg-label">Claro</span>
+        </button>
+        <button type="button" class="seg-btn" data-theme-mode="dark" title="Modo oscuro">
+          <span>🌙</span><span class="seg-label">Oscuro</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- Contenedor de tarjetas -->
-    <div id="cardsContainer" class="mt-6"></div>
+  <!-- Contenido Principal -->
+  <div class="main-wrapper">
+    <section id="formSection" class="form-section">
+      <div class="apple-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Nuevo cumpleaños</h2>
+            <p class="panel-desc" id="panelYearHint">Selecciona día y mes para calcular el tiempo en el año en curso.</p>
+          </div>
+          <button type="button" id="inlineHideForm" class="btn-collapse-form" title="Ocultar formulario">Ocultar</button>
+        </div>
+
+        <div class="flex flex-col gap-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="field-label" for="dia">Día</label>
+              <select id="dia" class="apple-input apple-select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="mes">Mes</label>
+              <select id="mes" class="apple-input apple-select"></select>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="motivo">Cumpleañero</label>
+            <input
+              type="text"
+              id="motivo"
+              placeholder="Nombre completo del cumpleañero..."
+              maxlength="80"
+              autocomplete="off"
+              class="apple-input"
+            />
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" id="agregar" class="btn-hig primary flex-1">Agregar</button>
+            <button type="button" id="borrarTodo" class="btn-hig danger-subtle px-4">Borrar todo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="cardsContainer" aria-live="polite"></main>
   </div>
 
-  <!-- Modal de edición -->
-  <div id="editModal" class="fixed inset-0 hidden items-center justify-center z-40">
-    <div class="bg-slate-900 p-6 rounded-2xl shadow-xl w-96">
-      <h3 class="text-lg font-bold mb-3">Editar cumpleaños</h3>
-      <input id="editFecha" type="date" class="w-full rounded px-3 py-2 mb-2 bg-slate-800 text-white">
-      <textarea id="editMotivo" rows="3" class="w-full rounded px-3 py-2 mb-3 bg-slate-800 text-white"></textarea>
+  <!-- Modal de Edición Estilo Apple -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-box">
+      <h3 id="editModalTitle" class="text-base font-bold tracking-tight mb-1" style="color: var(--text);">Editar cumpleaños</h3>
+      <p class="text-xs mb-4" style="color: var(--text-sec);">Actualiza el día, mes o nombre del cumpleañero.</p>
+
+      <div class="flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="field-label" for="editDia">Día</label>
+            <select id="editDia" class="apple-input apple-select"></select>
+          </div>
+          <div>
+            <label class="field-label" for="editMes">Mes</label>
+            <select id="editMes" class="apple-input apple-select"></select>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="editMotivo">Nombre</label>
+          <input type="text" id="editMotivo" maxlength="80" class="apple-input" />
+        </div>
+      </div>
+
+      <div class="flex gap-2 justify-end mt-5">
+        <button type="button" id="cancelarEd" class="btn-hig secondary text-xs px-3.5 py-2">Cancelar</button>
+        <button type="button" id="eliminarEd" class="btn-hig danger-subtle text-xs px-3.5 py-2">Eliminar</button>
+        <button type="button" id="guardarEd" class="btn-hig primary text-xs px-4 py-2">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación Ejecutivo -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <h3 id="confirmTitle" class="text-base font-bold tracking-tight mb-1.5" style="color: var(--text);">Confirmar acción</h3>
+      <p id="confirmMessage" class="text-xs mb-5 leading-relaxed" style="color: var(--text-sec);">¿Deseas continuar?</p>
       <div class="flex gap-2 justify-end">
-        <button id="cancelarEd" class="bg-gray-600 px-3 py-2 rounded">Cancelar</button>
-        <button id="guardarEd" class="bg-emerald-500 px-3 py-2 rounded">Guardar</button>
-        <button id="eliminarEd" class="bg-red-600 px-3 py-2 rounded">Eliminar</button>
+        <button type="button" id="confirmCancel" class="btn-hig secondary text-xs px-4 py-2">Cancelar</button>
+        <button type="button" id="confirmAccept" class="btn-hig danger-subtle text-xs px-4 py-2">Eliminar</button>
       </div>
     </div>
   </div>
 
-  <!-- Botones fijos - MEJORADO PARA MÓVIL -->
-  <div id="fixedButtonsContainer">
-    <button id="fullscreenBtn" class="fixed-btn" title="Pantalla completa">Pantalla completa</button>
-    <button id="importJson" class="fixed-btn">Importar JSON</button>
-    <button id="exportJson" class="fixed-btn">Exportar JSON</button>
-    <button id="fixedToggleForm" class="fixed-btn">Ocultar</button>
-    <button id="whatsappBtn" class="fixed-btn bg-green-500 hover:bg-green-600">Enviar WhatsApp</button>
-    <button id="toggleAllButtons" class="fixed-btn bg-blue-500 hover:bg-blue-600">Contraer</button>
+  <!-- Dock Flotante de Acciones Rápidas -->
+  <div id="fixedButtonsContainer" aria-label="Acciones rápidas">
+    <button type="button" id="fullscreenBtn" class="fixed-btn hidden-btn" title="Pantalla completa">⛶ Pantalla completa</button>
+    <button type="button" id="importJson" class="fixed-btn hidden-btn">📥 Importar JSON</button>
+    <button type="button" id="exportJson" class="fixed-btn hidden-btn">📤 Exportar JSON</button>
+    <button type="button" id="fixedToggleForm" class="fixed-btn hidden-btn">👁️ Ocultar formulario</button>
+    <button type="button" id="whatsappBtn" class="fixed-btn whatsapp-btn hidden-btn">💬 Enviar WhatsApp</button>
+    <button type="button" id="toggleAllButtons" class="fixed-btn toggle-dock-btn">Expandir</button>
   </div>
 
-  <!-- Footer -->
-  <div id="footer">
-    <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-G.png"
-    alt="Control Interno">
+  <!-- Footer Institucional -->
+  <footer id="footer">
+    <img
+      src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-G.png"
+      alt="Control Interno"
+      id="footerLogo"
+      onerror="this.style.display='none'"
+    />
     <div class="separator"></div>
     <div class="group">
       <span class="title">Control Interno</span>
@@ -517,158 +1061,554 @@
     </div>
     <div class="separator"></div>
     <div class="group">
-      <span class="title">Visum</span>
+      <span class="title">Natalis</span>
       <span class="sub">V1.0 | Mayo 2026</span>
     </div>
-  </div>
+  </footer>
+
+  <!-- Toast Flotante -->
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
     // =========================================================
-    //  LÓGICA PRINCIPAL
+    //  1. TOAST Y MODAL DE CONFIRMACIÓN
     // =========================================================
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
 
-    let items = JSON.parse(localStorage.getItem('natalis_items') || '[]');
+    function toast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2400);
+    }
+
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmTitleEl = document.getElementById('confirmTitle');
+    const confirmMessageEl = document.getElementById('confirmMessage');
+    const confirmCancelBtn = document.getElementById('confirmCancel');
+    const confirmAcceptBtn = document.getElementById('confirmAccept');
+    let confirmCallback = null;
+
+    function openConfirm({ title, message, onConfirm }) {
+      confirmTitleEl.textContent = title || 'Confirmar acción';
+      confirmMessageEl.textContent = message || '¿Deseas continuar?';
+      confirmCallback = onConfirm || null;
+      confirmModal.classList.add('open');
+    }
+
+    function closeConfirm() {
+      confirmCallback = null;
+      confirmModal.classList.remove('open');
+    }
+
+    confirmCancelBtn.addEventListener('click', closeConfirm);
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) closeConfirm();
+    });
+    confirmAcceptBtn.addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirm();
+      if (typeof cb === 'function') cb();
+    });
+
+    // =========================================================
+    //  2. TEMA (AUTOMÁTICO / CLARO / OSCURO) + CAMBIO DE LOGO NATIVO
+    // =========================================================
+    const THEME_KEY = 'natalis_theme_mode';
+    const LOGO_LIGHT_URL = 'https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-G.png';
+    const LOGO_DARK_URL = 'https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-BC.png';
+
+    const themeButtons = document.querySelectorAll('.seg-btn');
+    const headerLogo = document.getElementById('logoControlInterno');
+    const footerLogo = document.getElementById('footerLogo');
+
+    function getThemeMode() {
+      const saved = localStorage.getItem(THEME_KEY);
+      return (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
+    }
+
+    function applyTheme(showFeedback = false) {
+      const mode = getThemeMode();
+      const html = document.documentElement;
+      const hour = new Date().getHours();
+      const isDark = mode === 'dark' || (mode === 'auto' && (hour >= 19 || hour < 7));
+
+      html.classList.toggle('dark', isDark);
+
+      // Intercambia el archivo real del logotipo según el tema sin filtros CSS
+      const targetLogoSrc = isDark ? LOGO_DARK_URL : LOGO_LIGHT_URL;
+      if (headerLogo && headerLogo.src !== targetLogoSrc) headerLogo.src = targetLogoSrc;
+      if (footerLogo && footerLogo.src !== targetLogoSrc) footerLogo.src = targetLogoSrc;
+
+      themeButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeMode === mode);
+      });
+
+      if (showFeedback) {
+        const labels = {
+          auto: `Automático (${isDark ? 'oscuro' : 'claro'} por horario)`,
+          light: 'Modo claro activado',
+          dark: 'Modo oscuro activado'
+        };
+        toast(labels[mode]);
+      }
+    }
+
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        localStorage.setItem(THEME_KEY, btn.dataset.themeMode);
+        applyTheme(true);
+      });
+    });
+
+    applyTheme(false);
+    setInterval(() => {
+      if (getThemeMode() === 'auto') applyTheme(false);
+    }, 60000);
+
+    // =========================================================
+    //  3. LÓGICA DE DATOS, MESES Y CÁLCULO DE PRÓXIMO CUMPLEAÑOS
+    // =========================================================
+    const MESES = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    const currentYearGlobal = new Date().getFullYear();
+    document.getElementById('yearSubtitle').textContent = `Calendario · Ciclo ${currentYearGlobal}–${currentYearGlobal + 1}`;
+    document.getElementById('panelYearHint').textContent = `Selecciona día y mes; si la fecha ya pasó en ${currentYearGlobal}, se calculará para ${currentYearGlobal + 1}.`;
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function daysInMonth(monthNumber, year = new Date().getFullYear()) {
+      if (monthNumber === 2) return 29;
+      return new Date(year, monthNumber, 0).getDate();
+    }
+
+    function normalizeRecord(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      let day = Number(raw.day);
+      let month = Number(raw.month);
+
+      if ((!day || !month) && typeof raw.date === 'string') {
+        const parts = raw.date.split('-').map(Number);
+        if (parts.length === 3) {
+          month = parts[1];
+          day = parts[2];
+        } else if (parts.length === 2) {
+          month = parts[0];
+          day = parts[1];
+        }
+      }
+
+      const motive = String(raw.motive || '').trim();
+      if (!motive) return null;
+
+      month = Math.min(12, Math.max(1, month || 1));
+      day = Math.min(daysInMonth(month), Math.max(1, day || 1));
+
+      return {
+        id: raw.id || uid(),
+        day,
+        month,
+        motive
+      };
+    }
+
+    let items = [];
+    try {
+      const stored = JSON.parse(localStorage.getItem('natalis_items') || '[]');
+      if (Array.isArray(stored)) {
+        items = stored.map(normalizeRecord).filter(Boolean);
+      }
+    } catch (e) {
+      items = [];
+    }
+
+    function save() {
+      localStorage.setItem('natalis_items', JSON.stringify(items));
+    }
+
     const cardsContainer = document.getElementById('cardsContainer');
-    const agregarBtn = document.getElementById('agregar');
-    const fechaInput = document.getElementById('fecha');
+    const diaSelect = document.getElementById('dia');
+    const mesSelect = document.getElementById('mes');
     const motivoInput = document.getElementById('motivo');
+    const agregarBtn = document.getElementById('agregar');
     const borrarTodoBtn = document.getElementById('borrarTodo');
+    const formSection = document.getElementById('formSection');
+    const inlineHideForm = document.getElementById('inlineHideForm');
+    const fixedToggleBtn = document.getElementById('fixedToggleForm');
+
     const editModal = document.getElementById('editModal');
-    const editFecha = document.getElementById('editFecha');
+    const editDia = document.getElementById('editDia');
+    const editMes = document.getElementById('editMes');
     const editMotivo = document.getElementById('editMotivo');
     const guardarEd = document.getElementById('guardarEd');
     const cancelarEd = document.getElementById('cancelarEd');
     const eliminarEd = document.getElementById('eliminarEd');
-    const fixedToggleBtn = document.getElementById('fixedToggleForm');
-    const exportJsonBtn = document.getElementById('exportJson');
-    const importJsonBtn = document.getElementById('importJson');
 
     let intervals = {};
-    let editingIndex = null;
+    let editingId = null;
+    let maximizedParent = null;
 
-    const palette = [
-      'rgba(236, 72, 153, 0.25)',
-      'rgba(16, 185, 129, 0.25)',
-      'rgba(59, 130, 246, 0.25)',
-      'rgba(245, 158, 11, 0.25)',
-      'rgba(139, 92, 246, 0.25)',
-      'rgba(239, 68, 68, 0.25)'
-    ];
-
-    function save() { localStorage.setItem('natalis_items', JSON.stringify(items)); }
-
-    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-
-    function clearAllIntervals() { Object.values(intervals).forEach(i => clearInterval(i));
-      intervals = {}; }
-
-    function render() {
-      clearAllIntervals();
-      cardsContainer.innerHTML = '';
-      items.forEach((it, index) => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.style.backgroundColor = palette[index % palette.length];
-        card.dataset.index = index;
-        card.dataset.id = it.id;
-
-        const icons = document.createElement('div');
-        icons.className = 'icons';
-        icons.innerHTML = `<div class="icon-btn" title="Maximizar" data-action="max">${svgMax()}</div>`;
-        card.appendChild(icons);
-
-        const motivo = document.createElement('div');
-        motivo.className = 'motivo';
-        motivo.innerText = it.motive;
-        card.appendChild(motivo);
-
-        const fechaDiv = document.createElement('div');
-        fechaDiv.className = 'text-sm text-white/80 mb-2';
-        const [y, m, d] = it.date.split('-');
-        fechaDiv.innerText = `${d}/${m}/${y}`;
-        card.appendChild(fechaDiv);
-
-        const counter = document.createElement('div');
-        counter.className = 'counter mt-1';
-        counter.id = `counter-${it.id}`;
-        card.appendChild(counter);
-
-        card.addEventListener('dblclick', () => openEdit(items.indexOf(it)));
-
-        icons.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const btn = e.target.closest('[data-action]');
-          if (!btn) return;
-          const action = btn.dataset.action;
-          if (action === 'max') toggleFullscreen(card);
-        });
-
-        cardsContainer.appendChild(card);
-        intervals[it.id] = setInterval(() => updateTimeFor(it, counter, it.date), 1000);
-        updateTimeFor(it, counter, it.date);
+    function populateMonthSelect(selectEl) {
+      selectEl.innerHTML = '';
+      MESES.forEach((nombre, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx + 1;
+        opt.textContent = nombre;
+        selectEl.appendChild(opt);
       });
     }
 
-    function updateTimeFor(item, counterEl, dateStr) {
+    function populateDaySelect(selectEl, monthNumber, selectedDay = 1) {
+      const maxDays = daysInMonth(monthNumber);
+      const targetDay = Math.min(selectedDay, maxDays);
+      selectEl.innerHTML = '';
+      for (let d = 1; d <= maxDays; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = String(d).padStart(2, '0');
+        if (d === targetDay) opt.selected = true;
+        selectEl.appendChild(opt);
+      }
+    }
+
+    populateMonthSelect(mesSelect);
+    populateMonthSelect(editMes);
+    const nowInit = new Date();
+    mesSelect.value = nowInit.getMonth() + 1;
+    populateDaySelect(diaSelect, nowInit.getMonth() + 1, nowInit.getDate());
+    populateDaySelect(editDia, 1, 1);
+
+    mesSelect.addEventListener('change', () => {
+      populateDaySelect(diaSelect, Number(mesSelect.value), Number(diaSelect.value));
+    });
+
+    editMes.addEventListener('change', () => {
+      populateDaySelect(editDia, Number(editMes.value), Number(editDia.value));
+    });
+
+    function clearAllIntervals() {
+      Object.values(intervals).forEach(id => clearInterval(id));
+      intervals = {};
+    }
+
+    function getNextBirthdayStatus(day, month) {
       const now = new Date();
-      let [y, m, d] = dateStr.split('-').map(Number);
-      const target = new Date(now.getFullYear(), m - 1, d, 0, 0, 0);
-      if (target < now) target.setFullYear(now.getFullYear() + 1);
-      const diff = target - now;
+      const currentYear = now.getFullYear();
+      const maxDayCurrentYear = new Date(currentYear, month, 0).getDate();
+      const effectiveDayCurrentYear = Math.min(day, maxDayCurrentYear);
+
+      const isToday = (now.getMonth() + 1 === month && now.getDate() === effectiveDayCurrentYear);
+
+      if (isToday) {
+        return {
+          status: 'today',
+          targetYear: currentYear,
+          pillText: 'Hoy',
+          labelText: `Año ${currentYear}`,
+          counterText: '¡Hoy es su cumpleaños! 🎉'
+        };
+      }
+
+      const startOfTargetCurrentYear = new Date(currentYear, month - 1, effectiveDayCurrentYear, 0, 0, 0, 0);
+      let targetYear = currentYear;
+      let targetDate = startOfTargetCurrentYear;
+      let isNextYear = false;
+
+      if (now >= startOfTargetCurrentYear) {
+        targetYear = currentYear + 1;
+        const maxDayNextYear = new Date(targetYear, month, 0).getDate();
+        const effectiveDayNextYear = Math.min(day, maxDayNextYear);
+        targetDate = new Date(targetYear, month - 1, effectiveDayNextYear, 0, 0, 0, 0);
+        isNextYear = true;
+      }
+
+      const diff = targetDate - now;
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hrs = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const secs = Math.floor((diff % (1000 * 60)) / 1000);
-      counterEl.textContent = `${days}d ${hrs}h ${mins}min ${secs}s`;
+
+      return {
+        status: isNextYear ? 'next-year' : 'upcoming',
+        targetYear,
+        pillText: isNextYear ? `Próx. año (${targetYear})` : 'Próximo',
+        labelText: isNextYear ? `Para ${targetYear}` : `Restante (${targetYear})`,
+        counterText: `${days}d ${hrs}h ${mins}min ${secs}s`
+      };
     }
 
-    function openEdit(index) {
-      editingIndex = index;
-      const it = items[index];
-      editFecha.value = it.date;
+    function render() {
+      clearAllIntervals();
+      const existingOverlay = document.querySelector('.fullscreen-overlay');
+      if (existingOverlay) existingOverlay.remove();
+      maximizedParent = null;
+      cardsContainer.innerHTML = '';
+
+      if (items.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="text-3xl mb-2.5 opacity-80">🎂</div>
+            <div class="text-sm font-bold mb-1" style="color: var(--text);">Sin cumpleaños registrados</div>
+            <div class="text-xs leading-relaxed" style="color: var(--text-sec);">
+              Selecciona día y mes en el panel superior o importa un archivo JSON desde el menú de acciones rápidas.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const byMonth = new Map();
+      for (let m = 1; m <= 12; m++) {
+        byMonth.set(m, []);
+      }
+
+      items.forEach(it => byMonth.get(it.month).push(it));
+
+      let cardIndex = 0;
+
+      for (let m = 1; m <= 12; m++) {
+        const monthItems = byMonth.get(m);
+        if (!monthItems || monthItems.length === 0) continue;
+
+        monthItems.sort((a, b) => a.day - b.day || a.motive.localeCompare(b.motive, 'es'));
+
+        const section = document.createElement('section');
+        section.className = 'month-group';
+
+        const header = document.createElement('div');
+        header.className = 'month-header';
+        header.innerHTML = `
+          <h2 class="month-title">${MESES[m - 1]}</h2>
+          <span class="month-badge">${monthItems.length} cumpleaños</span>
+        `;
+        section.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'month-grid';
+
+        monthItems.forEach((it) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.style.animationDelay = `${Math.min(cardIndex * 0.03, 0.35)}s`;
+          card.dataset.id = it.id;
+          card.title = 'Doble clic para editar';
+          cardIndex++;
+
+          const cardTop = document.createElement('div');
+          cardTop.className = 'card-top';
+
+          const statusPill = document.createElement('span');
+          statusPill.className = 'status-pill';
+          statusPill.innerHTML = `<span class="status-dot"></span><span>—</span>`;
+
+          const cardActions = document.createElement('div');
+          cardActions.className = 'card-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-btn';
+          editBtn.title = 'Editar cumpleaños';
+          editBtn.setAttribute('aria-label', 'Editar cumpleaños');
+          editBtn.innerHTML = svgEdit();
+          editBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (card.classList.contains('fullscreen-modal')) {
+              toggleFullscreen(card);
+            }
+            openEditById(it.id);
+          });
+
+          const maxBtn = document.createElement('button');
+          maxBtn.type = 'button';
+          maxBtn.className = 'icon-btn';
+          maxBtn.title = 'Expandir tarjeta';
+          maxBtn.setAttribute('aria-label', 'Expandir tarjeta');
+          maxBtn.innerHTML = svgMax();
+          maxBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFullscreen(card);
+          });
+
+          cardActions.appendChild(editBtn);
+          cardActions.appendChild(maxBtn);
+
+          cardTop.appendChild(statusPill);
+          cardTop.appendChild(cardActions);
+          card.appendChild(cardTop);
+
+          const cardBody = document.createElement('div');
+          cardBody.className = 'card-body';
+
+          const motivo = document.createElement('h3');
+          motivo.className = 'motivo';
+          motivo.textContent = it.motive;
+
+          const dateDiv = document.createElement('div');
+          dateDiv.className = 'date-text';
+          dateDiv.textContent = `${it.day} de ${MESES[it.month - 1]}`;
+
+          cardBody.appendChild(motivo);
+          cardBody.appendChild(dateDiv);
+          card.appendChild(cardBody);
+
+          const counterBox = document.createElement('div');
+          counterBox.className = 'counter-box';
+
+          const counterLabel = document.createElement('span');
+          counterLabel.className = 'counter-label';
+          counterLabel.textContent = 'Restante';
+
+          const counter = document.createElement('span');
+          counter.className = 'counter';
+
+          counterBox.appendChild(counterLabel);
+          counterBox.appendChild(counter);
+          card.appendChild(counterBox);
+
+          card.addEventListener('dblclick', () => {
+            if (!card.classList.contains('fullscreen-modal')) {
+              openEditById(it.id);
+            }
+          });
+
+          grid.appendChild(card);
+
+          const updateCardTime = () => {
+            const info = getNextBirthdayStatus(it.day, it.month);
+            counterLabel.textContent = info.labelText;
+            counter.textContent = info.counterText;
+
+            const pillTextNode = statusPill.querySelector('span:last-child');
+            if (pillTextNode) pillTextNode.textContent = info.pillText;
+
+            if (info.status === 'today') {
+              statusPill.style.setProperty('--pill-bg', 'var(--green-soft)');
+              statusPill.style.setProperty('--pill-fg', 'var(--green)');
+            } else if (info.status === 'upcoming') {
+              statusPill.style.setProperty('--pill-bg', 'var(--accent-soft)');
+              statusPill.style.setProperty('--pill-fg', 'var(--accent)');
+            } else {
+              statusPill.style.setProperty('--pill-bg', 'var(--orange-soft)');
+              statusPill.style.setProperty('--pill-fg', 'var(--orange)');
+            }
+          };
+
+          intervals[it.id] = setInterval(updateCardTime, 1000);
+          updateCardTime();
+        });
+
+        section.appendChild(grid);
+        cardsContainer.appendChild(section);
+      }
+    }
+
+    // =========================================================
+    //  4. EDICIÓN Y ELIMINACIÓN DE REGISTROS
+    // =========================================================
+    function openEditById(id) {
+      const it = items.find(item => item.id === id);
+      if (!it) return;
+      editingId = id;
+      editMes.value = it.month;
+      populateDaySelect(editDia, it.month, it.day);
       editMotivo.value = it.motive;
-      editModal.classList.remove('hidden');
-      editModal.style.display = 'flex';
+      editModal.classList.add('open');
+      setTimeout(() => editMotivo.focus(), 120);
+    }
+
+    function closeEditModal() {
+      editingId = null;
+      editModal.classList.remove('open');
     }
 
     guardarEd.addEventListener('click', () => {
-      if (editingIndex === null) return;
-      const it = items[editingIndex];
-      it.date = editFecha.value;
-      it.motive = editMotivo.value.trim();
-      save();
-      editModal.classList.add('hidden');
-      editModal.style.display = 'none';
-      editingIndex = null;
+      if (!editingId) return;
+      const newDay = Number(editDia.value);
+      const newMonth = Number(editMes.value);
+      const newMotive = editMotivo.value.trim();
+
+      if (!newDay || !newMonth || !newMotive) {
+        toast('Completa día, mes y nombre');
+        return;
+      }
+
+      const it = items.find(item => item.id === editingId);
+      if (it) {
+        it.day = newDay;
+        it.month = newMonth;
+        it.motive = newMotive;
+        save();
+      }
+      closeEditModal();
       render();
+      toast('Cumpleaños actualizado');
     });
 
-    cancelarEd.addEventListener('click', () => {
-      editingIndex = null;
-      editModal.classList.add('hidden');
-      editModal.style.display = 'none';
+    cancelarEd.addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) closeEditModal();
     });
 
     eliminarEd.addEventListener('click', () => {
-      if (editingIndex === null) return;
-      if (!confirm('¿Eliminar este cumpleaños?')) return;
-      items.splice(editingIndex, 1);
-      save();
-      editingIndex = null;
-      editModal.classList.add('hidden');
-      editModal.style.display = 'none';
-      render();
+      if (!editingId) return;
+      const targetId = editingId;
+      const targetItem = items.find(item => item.id === targetId);
+      const name = targetItem ? targetItem.motive : 'este registro';
+
+      openConfirm({
+        title: `¿Eliminar a ${name}?`,
+        message: 'Esta acción eliminará el cumpleaños de forma permanente.',
+        onConfirm: () => {
+          const cardEl = document.querySelector(`.card[data-id="${targetId}"]`);
+          if (cardEl) cardEl.classList.add('removing');
+          closeEditModal();
+          setTimeout(() => {
+            items = items.filter(item => item.id !== targetId);
+            save();
+            render();
+            toast('Cumpleaños eliminado');
+          }, cardEl ? 280 : 0);
+        }
+      });
     });
 
+    // =========================================================
+    //  5. VISTA MAXIMIZADA (SPOTLIGHT MODAL)
+    // =========================================================
     function toggleFullscreen(cardEl) {
       const isFull = cardEl.classList.contains('fullscreen-modal');
+      const maxBtn = cardEl.querySelector('.icon-btn[aria-label*="tarjeta"], .icon-btn[aria-label*="ampliada"]');
+
       if (isFull) {
         cardEl.classList.remove('fullscreen-modal');
+        if (maxBtn) {
+          maxBtn.innerHTML = svgMax();
+          maxBtn.title = 'Expandir tarjeta';
+          maxBtn.setAttribute('aria-label', 'Expandir tarjeta');
+        }
         const overlay = document.querySelector('.fullscreen-overlay');
         if (overlay) overlay.remove();
-        document.querySelector('#cardsContainer').appendChild(cardEl);
+        if (maximizedParent) {
+          maximizedParent.appendChild(cardEl);
+          maximizedParent = null;
+        }
       } else {
+        maximizedParent = cardEl.parentElement;
         cardEl.classList.add('fullscreen-modal');
+        if (maxBtn) {
+          maxBtn.innerHTML = svgClose();
+          maxBtn.title = 'Cerrar vista ampliada';
+          maxBtn.setAttribute('aria-label', 'Cerrar vista ampliada');
+        }
         const overlay = document.createElement('div');
         overlay.className = 'fullscreen-overlay';
         overlay.addEventListener('click', () => toggleFullscreen(cardEl));
@@ -677,75 +1617,122 @@
       }
     }
 
-    fixedToggleBtn.addEventListener('click', () => {
-      const form = document.querySelector('.max-w-md');
-      const visible = form.style.display !== 'none';
-      form.style.display = visible ? 'none' : 'flex';
-      fixedToggleBtn.textContent = visible ? 'Mostrar' : 'Ocultar';
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const fullCard = document.querySelector('.card.fullscreen-modal');
+        if (fullCard) toggleFullscreen(fullCard);
+        if (editModal.classList.contains('open')) closeEditModal();
+        if (confirmModal.classList.contains('open')) closeConfirm();
+      }
     });
 
+    // =========================================================
+    //  6. MOSTRAR / OCULTAR FORMULARIO
+    // =========================================================
+    function toggleFormVisibility() {
+      const isHidden = formSection.classList.contains('is-hidden');
+      if (isHidden) {
+        formSection.classList.remove('is-hidden');
+        formSection.classList.add('is-showing');
+        fixedToggleBtn.textContent = '👁️ Ocultar formulario';
+      } else {
+        formSection.classList.remove('is-showing');
+        formSection.classList.add('is-hidden');
+        fixedToggleBtn.textContent = '👁️ Mostrar formulario';
+      }
+    }
+
+    inlineHideForm.addEventListener('click', toggleFormVisibility);
+    fixedToggleBtn.addEventListener('click', toggleFormVisibility);
+
+    // =========================================================
+    //  7. AGREGAR Y BORRAR TODO
+    // =========================================================
     agregarBtn.addEventListener('click', () => {
-      const dateVal = fechaInput.value;
+      const dayVal = Number(diaSelect.value);
+      const monthVal = Number(mesSelect.value);
       const motVal = motivoInput.value.trim();
-      if (!dateVal || !motVal) return alert('Completa fecha y nombre');
-      items.push({ id: uid(), date: dateVal, motive: motVal });
+
+      if (!dayVal || !monthVal || !motVal) {
+        toast('Completa día, mes y nombre');
+        motivoInput.focus();
+        return;
+      }
+
+      items.push({
+        id: uid(),
+        day: dayVal,
+        month: monthVal,
+        motive: motVal
+      });
       save();
-      fechaInput.value = '';
       motivoInput.value = '';
       render();
+      toast('Cumpleaños agregado');
+    });
+
+    motivoInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        agregarBtn.click();
+      }
     });
 
     borrarTodoBtn.addEventListener('click', () => {
-      if (!confirm('Borrar todos los cumpleaños?')) return;
-      items = [];
-      save();
-      render();
+      if (items.length === 0) {
+        toast('No hay registros para borrar');
+        return;
+      }
+      openConfirm({
+        title: '¿Borrar todos los cumpleaños?',
+        message: 'Se eliminarán todos los registros guardados en este navegador. Esta acción no se puede deshacer.',
+        onConfirm: () => {
+          items = [];
+          save();
+          render();
+          toast('Todos los registros fueron eliminados');
+        }
+      });
     });
 
-    exportJsonBtn.addEventListener('click', () => {
+    // =========================================================
+    //  8. EXPORTAR / IMPORTAR JSON Y WHATSAPP
+    // =========================================================
+    document.getElementById('exportJson').addEventListener('click', () => {
       const dataStr = JSON.stringify(items, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
+      const fileName = `Natalis_respaldo_${new Date().toISOString().split('T')[0]}.json`;
 
       if ('showSaveFilePicker' in window) {
-        try {
-          window.showSaveFilePicker({
-              suggestedName: `Natalis_respaldo_${new Date().toISOString().split('T')[0]}.json`,
-              types: [{ description: 'Archivo JSON', accept: { 'application/json': ['.json'] } }],
-            })
-            .then(handle => handle.createWritable())
-            .then(writable => {
-              return writable.write(blob)
-                .then(() => writable.close());
-            })
-            .catch(err => {
-              if (err.name !== 'AbortError') {
-                console.error(err);
-                fallbackDownload(blob);
-              }
-            });
-        } catch (err) {
-          console.warn('showSaveFilePicker falló, usando método clásico', err);
-          fallbackDownload(blob);
-        }
+        window.showSaveFilePicker({
+          suggestedName: fileName,
+          types: [{ description: 'Archivo JSON', accept: { 'application/json': ['.json'] } }]
+        })
+          .then(handle => handle.createWritable())
+          .then(writable => writable.write(blob).then(() => writable.close()))
+          .then(() => toast('Respaldo JSON exportado'))
+          .catch(err => {
+            if (err.name !== 'AbortError') fallbackDownload(blob, fileName);
+          });
       } else {
-        fallbackDownload(blob);
+        fallbackDownload(blob, fileName);
       }
 
-      function fallbackDownload(blob) {
+      function fallbackDownload(blobObj, name) {
         const link = document.createElement('a');
-        const fecha = new Date().toISOString().split('T')[0];
-        link.download = `Natalis_respaldo_${fecha}.json`;
-        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        link.href = URL.createObjectURL(blobObj);
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+        toast('Respaldo JSON descargado');
       }
     });
 
-    importJsonBtn.addEventListener('click', () => {
+    document.getElementById('importJson').addEventListener('click', () => {
       const inp = document.createElement('input');
       inp.type = 'file';
       inp.accept = '.json';
-      inp.onchange = e => {
+      inp.onchange = (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -753,136 +1740,129 @@
           try {
             const arr = JSON.parse(reader.result);
             if (Array.isArray(arr)) {
-              items = arr.map(it => it);
+              items = arr.map(normalizeRecord).filter(Boolean);
               save();
               render();
-            } else alert('JSON inválido');
-          } catch (err) { alert('Error leyendo JSON'); }
+              toast(`Se importaron ${items.length} registros`);
+            } else {
+              toast('El archivo JSON no tiene un formato válido');
+            }
+          } catch (err) {
+            toast('Error al leer el archivo JSON');
+          }
         };
         reader.readAsText(file);
       };
       inp.click();
     });
 
-    const whatsappBtn = document.getElementById('whatsappBtn');
-    whatsappBtn.addEventListener('click', () => {
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
       if (items.length === 0) {
-        alert('No hay cumpleaños registrados para enviar.');
+        toast('No hay cumpleaños registrados para enviar');
         return;
       }
 
-      let mensaje = '🎉 *Próximos Cumpleaños — Natalis* 🎂%0A%0A';
-      const now = new Date();
+      const year = new Date().getFullYear();
+      let mensaje = `🎉 *Próximos Cumpleaños (${year}–${year + 1}) — Natalis* 🎂%0A%0A`;
+      const sorted = [...items].sort((a, b) => a.month - b.month || a.day - b.day);
 
-      items.forEach((it, i) => {
-        const [y, m, d] = it.date.split('-').map(Number);
-        const target = new Date(now.getFullYear(), m - 1, d, 0, 0, 0);
-        if (target < now) target.setFullYear(now.getFullYear() + 1);
+      sorted.forEach((it, i) => {
+        const info = getNextBirthdayStatus(it.day, it.month);
+        const fechaTexto = `${it.day} de ${MESES[it.month - 1]}`;
+        const estadoTexto =
+          info.status === 'today'
+            ? '¡Hoy es su cumpleaños! 🎉'
+            : `faltan ${info.counterText} (${info.targetYear})`;
 
-        const diff = target - now;
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hrs = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-
-        const [year, month, day] = it.date.split('-');
-        const fechaTexto = `${day}/${month}/${year}`;
-        const restante =
-          days > 0 ?
-          `${days}d ${hrs}h ${mins}min` :
-          hrs > 0 ?
-          `${hrs}h ${mins}min` :
-          `${mins}min`;
-
-        mensaje += `${i + 1}. *${it.motive}* — ${fechaTexto}  _(faltan ${restante})_%0A`;
+        mensaje += `${i + 1}. *${it.motive}* — ${fechaTexto} _(${estadoTexto})_%0A`;
       });
 
       mensaje += '%0A✨ Enviado desde Natalis';
-      const url = `https://wa.me/?text=${mensaje}`;
-      window.open(url, '_blank');
+      window.open(`https://wa.me/?text=${mensaje}`, '_blank');
     });
 
     // =========================================================
-    //  CONTRAER / EXPANDIR TODOS LOS BOTONES
+    //  9. DOCK FLOTANTE: EXPANDIR / CONTRAER AUTOMÁTICO
     // =========================================================
+    const fixedButtonsContainer = document.getElementById('fixedButtonsContainer');
     const toggleAllBtn = document.getElementById('toggleAllButtons');
-    let buttonsCollapsed = false;
+    let buttonsCollapsed = true;
 
-    toggleAllBtn.addEventListener('click', () => {
-      buttonsCollapsed = !buttonsCollapsed;
-      const allButtons = document.querySelectorAll('#fixedButtonsContainer .fixed-btn');
-
+    function setButtonsCollapsed(collapsed) {
+      buttonsCollapsed = collapsed;
+      const allButtons = fixedButtonsContainer.querySelectorAll('.fixed-btn');
       allButtons.forEach(btn => {
         if (btn.id !== 'toggleAllButtons') {
-          if (buttonsCollapsed) {
-            btn.classList.add('hidden-btn');
-          } else {
-            btn.classList.remove('hidden-btn');
-          }
+          btn.classList.toggle('hidden-btn', buttonsCollapsed);
         }
       });
-
       toggleAllBtn.textContent = buttonsCollapsed ? 'Expandir' : 'Contraer';
-    });
-
-    render();
-
-    function svgMax() {
-      return `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zm0 10h6v6h-6v-6zm-10 0h6v6H4v-6z"/></svg>`;
     }
 
+    toggleAllBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setButtonsCollapsed(!buttonsCollapsed);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!buttonsCollapsed && !fixedButtonsContainer.contains(e.target)) {
+        setButtonsCollapsed(true);
+      }
+    });
+
     // =========================================================
-    //  FULLSCREEN REAL
+    //  10. PANTALLA COMPLETA REAL
     // =========================================================
     (function initFullscreenToggle() {
       const btn = document.getElementById('fullscreenBtn');
       if (!btn) return;
 
-      const iconEnter = '⛶';
-      const iconExit = '🗗';
-
       function isFullscreen() {
         return !!(document.fullscreenElement || document.webkitFullscreenElement);
       }
 
-      async function enterFullscreen() {
-        const el = document.documentElement;
-        if (el.requestFullscreen) return el.requestFullscreen();
-        if (el.webkitRequestFullscreen) return el.webkitRequestFullscreen();
-      }
-
-      async function exitFullscreen() {
-        if (document.exitFullscreen) return document.exitFullscreen();
-        if (document.webkitExitFullscreen) return document.webkitExitFullscreen();
-      }
-
       function updateButton() {
-        if (isFullscreen()) {
-          btn.textContent = `${iconExit} Salir`;
-          btn.title = 'Salir de pantalla completa';
-        } else {
-          btn.textContent = `${iconEnter} Pantalla completa`;
-          btn.title = 'Pantalla completa';
-        }
+        btn.textContent = isFullscreen() ? '🗗 Salir pantalla completa' : '⛶ Pantalla completa';
       }
 
       btn.addEventListener('click', async () => {
         try {
-          if (isFullscreen()) await exitFullscreen();
-          else await enterFullscreen();
+          if (isFullscreen()) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+          } else {
+            const el = document.documentElement;
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+          }
           updateButton();
-        } catch (e) {
-          console.error('Fullscreen error:', e);
-          alert('El navegador bloqueó pantalla completa (puede pasar en iOS Safari).');
+        } catch (err) {
+          toast('El navegador no permitió pantalla completa');
         }
       });
 
       document.addEventListener('fullscreenchange', updateButton);
       document.addEventListener('webkitfullscreenchange', updateButton);
-
       updateButton();
     })();
-  </script>
 
+    // =========================================================
+    //  11. ICONOS SVG MINIMALISTAS APPLE
+    // =========================================================
+    function svgMax() {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>`;
+    }
+
+    function svgClose() {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+    }
+
+    function svgEdit() {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+    }
+
+    render();
+  </script>
 </body>
 
 </html>
